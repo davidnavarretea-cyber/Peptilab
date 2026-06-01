@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peptilab — Catálogo Research Peptides</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0e1a; color: #e8eaf0; font-family: 'Inter', sans-serif; min-height: 100vh; }
+  :root {
+    --brand-primary: #00d4aa;
+    --brand-accent: #0099ff;
+    --brand-purple: #7c3aed;
+    --bg-card: #0f1525;
+    --bg-elevated: #151d35;
+    --border: rgba(0,212,170,0.2);
+    --text-muted: #7a8299;
+  }
+  .catalog-wrapper { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1530 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:500px; height:220px;
+    background:radial-gradient(ellipse, rgba(0,212,170,0.09) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .logo-mark { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:8px; }
+  .logo-icon {
+    width:52px; height:52px;
+    background:linear-gradient(135deg,#00d4aa,#0099ff);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:20px;
+    color:#0a0e1a; letter-spacing:-1px;
+  }
+  .brand-name {
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:42px;
+    letter-spacing:5px; text-transform:uppercase;
+    background:linear-gradient(90deg,#00d4aa,#0099ff,#00d4aa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .brand-tagline { font-size:11px; letter-spacing:6px; color:var(--text-muted); text-transform:uppercase; margin-top:4px; }
+  .header-badges { display:flex; justify-content:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .badge {
+    background:rgba(0,212,170,0.08); border:1px solid rgba(0,212,170,0.25);
+    color:#00d4aa; font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+    padding:6px 16px; border-radius:20px; font-weight:500;
+  }
+
+  /* TABS */
+  .tabs { display:flex; gap:8px; padding:24px 0 14px; flex-wrap:wrap; }
+  .tab {
+    background:var(--bg-card); border:1px solid rgba(255,255,255,0.08);
+    color:var(--text-muted); font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    padding:8px 16px; border-radius:7px; cursor:pointer; transition:all 0.2s;
+    font-family:'Inter',sans-serif; font-weight:500;
+  }
+  .tab:hover { border-color:var(--border); color:#e8eaf0; }
+  .tab.active { background:rgba(0,212,170,0.12); border-color:var(--brand-primary); color:var(--brand-primary); }
+
+  /* TABLE HEADER */
+  .price-table-header {
+    display:grid; grid-template-columns:220px repeat(5,1fr); gap:0;
+    padding:12px 16px; border-radius:8px 8px 0 0;
+    background:rgba(0,212,170,0.06); border:1px solid var(--border); border-bottom:none;
+    margin-top:8px;
+  }
+  .price-table-header .col-label {
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--text-muted); font-weight:500; text-align:center;
+  }
+  .price-table-header .col-label:first-child { text-align:left; color:#e8eaf0; }
+  .moq-highlight { color:var(--brand-primary) !important; }
+
+  /* PRODUCT ROW */
+  .product-card {
+    display:grid; grid-template-columns:220px repeat(5,1fr); gap:0;
+    background:var(--bg-card); border:1px solid rgba(255,255,255,0.06);
+    border-top:none; transition:background 0.15s;
+  }
+  .product-card:hover { background:var(--bg-elevated); }
+  .product-card:last-child { border-radius:0 0 8px 8px; }
+  .product-info { padding:13px 16px; border-right:1px solid rgba(255,255,255,0.04); }
+  .product-name { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:16px; color:#e8eaf0; letter-spacing:0.5px; }
+  .product-spec { font-size:11px; color:var(--text-muted); margin-top:3px; }
+  .cat-tag {
+    display:inline-block; font-size:9px; letter-spacing:1px; text-transform:uppercase;
+    padding:2px 8px; border-radius:4px; margin-top:5px; font-weight:600;
+  }
+  .cat-metabolic { background:rgba(0,212,170,0.12); color:#00d4aa; }
+  .cat-repair    { background:rgba(0,153,255,0.12);  color:#0099ff; }
+  .cat-neuro     { background:rgba(124,58,237,0.15); color:#a78bfa; }
+  .cat-hormonal  { background:rgba(245,158,11,0.12); color:#fbbf24; }
+  .cat-antiaging { background:rgba(236,72,153,0.12); color:#f472b6; }
+
+  .price-cell {
+    padding:13px 8px; text-align:center;
+    border-right:1px solid rgba(255,255,255,0.04);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .price-cell:last-child { border-right:none; }
+  .price-amount { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:17px; color:#e8eaf0; }
+  .price-per { font-size:10px; color:var(--text-muted); margin-top:2px; }
+  .price-cell.best-value { background:rgba(0,212,170,0.04); }
+  .price-cell.best-value .price-amount { color:var(--brand-primary); }
+  .savings-badge {
+    background:rgba(0,212,170,0.1); border:1px solid rgba(0,212,170,0.3);
+    color:#00d4aa; font-size:9px; font-weight:600; letter-spacing:1px;
+    padding:2px 7px; border-radius:12px; text-transform:uppercase; margin-top:4px; display:inline-block;
+  }
+
+  /* STACKS */
+  .section-title {
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px;
+    letter-spacing:3px; text-transform:uppercase; color:#e8eaf0;
+    margin:36px 0 14px; display:flex; align-items:center; gap:12px;
+  }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .stack-header {
+    display:grid; grid-template-columns:240px repeat(5,1fr); gap:0;
+    padding:12px 16px; border-radius:8px 8px 0 0;
+    background:rgba(124,58,237,0.08); border:1px solid rgba(124,58,237,0.25); border-bottom:none;
+  }
+  .stack-header .col-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-weight:500; text-align:center; }
+  .stack-header .col-label:first-child { text-align:left; }
+
+  .stack-card {
+    display:grid; grid-template-columns:240px repeat(5,1fr); gap:0;
+    background:var(--bg-card); border:1px solid rgba(124,58,237,0.2);
+    border-top:none; transition:background 0.15s;
+  }
+  .stack-card:hover { background:var(--bg-elevated); }
+  .stack-card:last-child { border-radius:0 0 8px 8px; }
+  .stack-info { padding:13px 16px; border-right:1px solid rgba(255,255,255,0.04); }
+  .stack-name { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:15px; color:#e8eaf0; }
+  .stack-desc { font-size:10px; color:var(--text-muted); margin-top:3px; }
+  .stack-tag { display:inline-block; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border-radius:4px; margin-top:5px; font-weight:600; background:rgba(124,58,237,0.15); color:#a78bfa; }
+
+  /* FOOTER */
+  .catalog-footer {
+    margin-top:36px; padding:22px 20px;
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+    display:grid; grid-template-columns:1fr 1px 1fr 1px 1fr; gap:20px; align-items:center;
+  }
+  .footer-item { text-align:center; }
+  .footer-label { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; }
+  .footer-value { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:15px; color:var(--brand-primary); }
+  .divider-v { background:var(--border); height:40px; }
+
+  .disclaimer {
+    margin-top:20px; padding:16px 20px;
+    background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.2); border-radius:10px;
+    font-size:11px; color:#fbbf24; text-align:center; line-height:1.7; letter-spacing:0.3px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .price-table-header, .product-card { grid-template-columns: 140px repeat(5, 1fr); }
+    .stack-header, .stack-card { grid-template-columns: 140px repeat(5, 1fr); }
+    .brand-name { font-size:28px; }
+    .price-amount { font-size:13px; }
+    .product-name { font-size:13px; }
+    .product-info, .stack-info { padding:10px 10px; }
+    .price-cell { padding:10px 4px; }
+    .catalog-footer { grid-template-columns:1fr; }
+    .divider-v { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-mark">
+    <div class="logo-icon">PL</div>
+    <div class="brand-name">Peptilab</div>
+  </div>
+  <div class="brand-tagline">Research Peptides · Premium Grade · Biohacking Science</div>
+  <div class="header-badges">
+    <span class="badge">Origen USA</span>
+    <span class="badge">Origen China</span>
+    <span class="badge">Research Grade</span>
+    <span class="badge">Envíos Venezuela</span>
+  </div>
+</div>
+
+<div class="catalog-wrapper">
+
+  <div class="tabs">
+    <div class="tab active" onclick="filterCat('all',this)">Todos</div>
+    <div class="tab" onclick="filterCat('metabolic',this)">Metabólicos</div>
+    <div class="tab" onclick="filterCat('repair',this)">Reparación</div>
+    <div class="tab" onclick="filterCat('neuro',this)">Neuro / Cognitivos</div>
+    <div class="tab" onclick="filterCat('hormonal',this)">Hormonales</div>
+    <div class="tab" onclick="filterCat('antiaging',this)">Anti-aging</div>
+  </div>
+
+  <div class="price-table-header">
+    <div class="col-label">Producto</div>
+    <div class="col-label">x1</div>
+    <div class="col-label">x5</div>
+    <div class="col-label">x10</div>
+    <div class="col-label">x25</div>
+    <div class="col-label moq-highlight">x50 ★</div>
+  </div>
+  <div id="product-list"></div>
+
+  <div class="section-title">Stacks Destacados</div>
+
+  <div class="stack-header">
+    <div class="col-label">Combinación</div>
+    <div class="col-label">x1</div>
+    <div class="col-label">x5</div>
+    <div class="col-label">x10</div>
+    <div class="col-label">x25</div>
+    <div class="col-label moq-highlight" style="color:#a78bfa">x50 ★</div>
+  </div>
+  <div id="stack-list"></div>
+
+  <div class="catalog-footer">
+    <div class="footer-item">
+      <div class="footer-label">Reconstitución</div>
+      <div class="footer-value">BAC Water incluida</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="footer-item">
+      <div class="footer-label">Almacenamiento</div>
+      <div class="footer-value">-20°C / refrigerado</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="footer-item">
+      <div class="footer-label">Uso</div>
+      <div class="footer-value">Solo fines de investigación</div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ Todos los productos son exclusivamente para fines de investigación científica. No apto para consumo humano ni uso diagnóstico.
+    Peptilab no se hace responsable del uso indebido de los productos. Consulte la legislación vigente en su país.
+  </div>
+
+</div>
+
+<script>
+const products = [
+  { name:"Tirzepatide",   spec:"10mg / vial",  cost:6.50,  cat:"metabolic", catLabel:"Metabólico" },
+  { name:"Tirzepatide",   spec:"20mg / vial",  cost:15.40, cat:"metabolic", catLabel:"Metabólico" },
+  { name:"Retatrutide",   spec:"10mg / vial",  cost:11.00, cat:"metabolic", catLabel:"Metabólico" },
+  { name:"Retatrutide",   spec:"20mg / vial",  cost:18.00, cat:"metabolic", catLabel:"Metabólico" },
+  { name:"BPC-157",       spec:"10mg / vial",  cost:7.00,  cat:"repair",    catLabel:"Reparación" },
+  { name:"TB-500",        spec:"10mg / vial",  cost:13.20, cat:"repair",    catLabel:"Reparación" },
+  { name:"PT-141",        spec:"10mg / vial",  cost:7.50,  cat:"hormonal",  catLabel:"Hormonal" },
+  { name:"Ipamorelin",    spec:"10mg / vial",  cost:7.70,  cat:"hormonal",  catLabel:"Hormonal" },
+  { name:"CJC-1295 DAC",  spec:"5mg / vial",   cost:16.00, cat:"hormonal",  catLabel:"Hormonal" },
+  { name:"Tesamorelin",   spec:"10mg / vial",  cost:20.50, cat:"hormonal",  catLabel:"Hormonal" },
+  { name:"Selank",        spec:"5mg / vial",   cost:4.80,  cat:"neuro",     catLabel:"Neuro" },
+  { name:"Semax",         spec:"10mg / vial",  cost:6.00,  cat:"neuro",     catLabel:"Neuro" },
+  { name:"GHK-Cu",        spec:"50mg / vial",  cost:3.30,  cat:"antiaging", catLabel:"Anti-aging" },
+  { name:"GHK-Cu",        spec:"100mg / vial", cost:6.40,  cat:"antiaging", catLabel:"Anti-aging" },
+  { name:"MOTs-c",        spec:"10mg / vial",  cost:6.60,  cat:"antiaging", catLabel:"Anti-aging" },
+  { name:"NAD+",          spec:"500mg / vial", cost:7.50,  cat:"antiaging", catLabel:"Anti-aging" },
+];
+
+const stacks = [
+  { name:"Glow Stack",       desc:"BPC-157 10mg + GHK-Cu 50mg + TB-500 10mg",    cost:7.00+3.30+13.20 },
+  { name:"Longevity Stack",  desc:"NAD+ 500mg + GHK-Cu 100mg + MOTs-c 10mg",     cost:7.50+6.40+6.60  },
+  { name:"GH Pulse Stack",   desc:"Ipamorelin + CJC-1295 DAC",                    cost:7.70+16.00      },
+  { name:"Metabolic Elite",  desc:"Tirzepatide 10mg + NAD+ 500mg",                cost:6.50+7.50       },
+  { name:"Repair Pro Stack", desc:"BPC-157 10mg + TB-500 10mg",                   cost:7.00+13.20      },
+];
+
+function calcPrices(cost) {
+  const p50 = cost * 3;
+  return { p1: p50*1.70, p5: p50*1.35, p10: p50*1.20, p25: p50*1.10, p50 };
+}
+
+function fmt(v) { return "$" + v.toFixed(0); }
+function savePct(base, other) { return Math.round((1 - other/base)*100); }
+
+function catClass(cat) {
+  return { metabolic:"cat-metabolic", repair:"cat-repair", neuro:"cat-neuro", hormonal:"cat-hormonal", antiaging:"cat-antiaging" }[cat] || "cat-repair";
+}
+
+function renderProducts(filter) {
+  const list = document.getElementById('product-list');
+  list.innerHTML = '';
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  filtered.forEach((p, i) => {
+    const pr = calcPrices(p.cost);
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.cat = p.cat;
+    if (i === filtered.length - 1) card.style.borderRadius = '0 0 8px 8px';
+    card.innerHTML = `
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-spec">${p.spec}</div>
+        <span class="cat-tag ${catClass(p.cat)}">${p.catLabel}</span>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p1)}</div>
+        <div class="price-per">c/u</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p5)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p5)}%</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p10)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p10)}%</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p25)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p25)}%</div>
+      </div>
+      <div class="price-cell best-value">
+        <div class="price-amount">${fmt(pr.p50)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">MEJOR PRECIO</div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function renderStacks() {
+  const list = document.getElementById('stack-list');
+  list.innerHTML = '';
+  stacks.forEach((s, i) => {
+    const pr = calcPrices(s.cost);
+    const card = document.createElement('div');
+    card.className = 'stack-card';
+    if (i === stacks.length - 1) card.style.borderRadius = '0 0 8px 8px';
+    card.innerHTML = `
+      <div class="stack-info">
+        <div class="stack-name">${s.name}</div>
+        <div class="stack-desc">${s.desc}</div>
+        <span class="stack-tag">Stack</span>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p1)}</div>
+        <div class="price-per">c/u</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p5)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p5)}%</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p10)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p10)}%</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-amount">${fmt(pr.p25)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge">-${savePct(pr.p1,pr.p25)}%</div>
+      </div>
+      <div class="price-cell best-value" style="background:rgba(124,58,237,0.06)">
+        <div class="price-amount" style="color:#a78bfa">${fmt(pr.p50)}</div>
+        <div class="price-per">c/u</div>
+        <div class="savings-badge" style="background:rgba(124,58,237,0.15);color:#a78bfa;border-color:rgba(124,58,237,0.35)">STACK DEAL</div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function filterCat(cat, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+renderProducts('all');
+renderStacks();
+</script>
+</body>
+</html>
